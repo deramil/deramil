@@ -1,0 +1,38 @@
+name: Refresh activity chart
+
+on:
+  schedule:
+    - cron: "23 0,6,12,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'deramil/deramil' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the generator
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Read anonymous calendar counts and render both sizes
+        run: |
+          mkdir -p "$RUNNER_TEMP/charts"
+          python3 scripts/activity.py "$RUNNER_TEMP/charts"
+      - name: Publish only the two charts to the activity branch
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/activity
+          git switch --detach FETCH_HEAD
+          cp "$RUNNER_TEMP/charts/activity.svg" "$RUNNER_TEMP/charts/activity-mobile.svg" .
+          git add -- activity.svg activity-mobile.svg
+          if git diff --cached --quiet; then
+            echo "Both charts are current."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile activity'
+          git push origin HEAD:refs/heads/activity
