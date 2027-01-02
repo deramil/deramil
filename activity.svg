@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="495" viewBox="0 0 1200 495" role="img" aria-labelledby="name detail">
 <title id="name">GitHub activity</title>
-<desc id="detail">Dec 28, 2025 – Jan 01, 2027. 2,322 contributions across 94 active days. Longest streak: 12 days. Best day: 157 contributions.</desc>
+<desc id="detail">Dec 28, 2025 – Jan 02, 2027. 2,322 contributions across 94 active days. Longest streak: 12 days. Best day: 157 contributions.</desc>
 <defs>
 <linearGradient id="panel" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#0b1422"/><stop offset="1" stop-color="#081425"/></linearGradient>
 <linearGradient id="line"><stop stop-color="#419cff"/><stop offset=".54" stop-color="#38c9ff"/><stop offset="1" stop-color="#4ef2db"/></linearGradient>
@@ -14,7 +14,7 @@ text{font-family:Arial,Helvetica,sans-serif}
 <rect x="1" y="1" width="1198" height="493" rx="21" fill="url(#panel)" stroke="#1b3145" stroke-width="2"/>
 <path d="M33 46H43L50 31L61 59L68 42H80" fill="none" stroke="#52e9e2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="95" y="55" text-anchor="start" fill="#f1f7fe" font-weight="700" font-size="31">GitHub activity</text>
-<text x="1164" y="54" text-anchor="end" fill="#99b7d1" font-weight="400" font-size="19" class="mono">DEC 28, 2025 – JAN 01, 2027</text>
+<text x="1164" y="54" text-anchor="end" fill="#99b7d1" font-weight="400" font-size="19" class="mono">DEC 28, 2025 – JAN 02, 2027</text>
 <path d="M33 82L1167 82" stroke="#24364b" stroke-width="1.5"/>
 <path d="M33 82L80 82" stroke="#56eeee" stroke-width="2"/>
 <text x="36" y="142" text-anchor="start" fill="#56e9df" font-weight="700" font-size="46">2,322</text>
